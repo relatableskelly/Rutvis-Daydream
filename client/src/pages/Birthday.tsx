@@ -3,7 +3,7 @@ import Confetti from "react-confetti";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Gift, Heart, Music, Sparkles, Star, Camera, MessageCircle, PartyPopper, Wand2, Flower2 } from "lucide-react";
+import { Gift, Heart, Music, Sparkles, Star, Camera, MessageCircle, PartyPopper, Wand2, Flower2, ArrowRight } from "lucide-react";
 
 // Assets
 import cloudBg from "@assets/generated_images/soft_pastel_pink_and_lavender_watercolor_clouds_background_texture.png";
@@ -98,7 +98,7 @@ export default function Birthday() {
 
       {/* Navigation / Controls */}
       <nav className="fixed top-0 w-full p-4 z-50 flex justify-between items-center px-6">
-        <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
+        <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }} className="relative group">
           <Button 
             variant="ghost" 
             className="text-pink-500 font-heading text-xl hover:bg-transparent"
@@ -106,6 +106,17 @@ export default function Birthday() {
           >
             <Flower2 className="mr-2" /> Love for Rutvi
           </Button>
+          
+          {/* Arrow and Tip */}
+          <motion.div 
+            initial={{ opacity: 0, x: -10 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ repeat: Infinity, repeatType: "reverse", duration: 1 }}
+            className="absolute left-full ml-2 top-1/2 -translate-y-1/2 flex items-center pointer-events-none bg-white/60 backdrop-blur-sm px-3 py-1 rounded-full border border-pink-100 whitespace-nowrap"
+          >
+            <ArrowRight className="w-4 h-4 text-pink-400 mr-2 rotate-180" />
+            <span className="text-pink-400 font-bold text-sm">tap here</span>
+          </motion.div>
         </motion.div>
         
         <div className="flex gap-3">
